@@ -261,6 +261,10 @@ footer{background:var(--bordeaux-dark);color:rgba(255,255,255,.7);padding:64px 0
 .foot-logo-chip{background:#fff;display:inline-block;padding:10px 16px;border-radius:6px;margin-bottom:18px}
 .foot-logo-chip img{height:64px;width:auto;display:block}
 @media(max-width:600px){.nav-logo-img{height:42px}}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.consent input{margin-top:3px;flex-shrink:0;width:16px;height:16px;accent-color:var(--bordeaux)}
+.consent a{color:var(--bordeaux);text-decoration:underline}
+.consent-note{margin-top:12px;font-size:11.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -679,7 +683,12 @@ footer{background:var(--bordeaux-dark);color:rgba(255,255,255,.7);padding:64px 0
         </div>
         <div class="field-group" style="margin-bottom:14px"><label for="c-subject">Sujet</label><input id="c-subject" name="Sujet" type="text" placeholder="Ex. Demande de dégustation"></div>
         <div class="field-group" style="margin-bottom:18px"><label for="c-message">Message</label><textarea id="c-message" name="Message" rows="5" required placeholder="Votre message..."></textarea></div>
+        <div class="consent">
+          <input id="c-consent" name="Consentement" type="checkbox" value="Oui" required>
+          <label for="c-consent">J'accepte que mes données (nom, email, message) soient utilisées par La Cave Thrace pour répondre à ma demande. Elles sont conservées 3 ans maximum. Voir la <a href="politique-confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</label>
+        </div>
         <button type="submit" id="submit-btn" class="btn" style="width:100%;justify-content:center">Envoyer le message</button>
+        <p class="consent-note">Responsable du traitement : La Cave Thrace. Vous pouvez exercer vos droits d'accès, de rectification et de suppression en nous écrivant (voir la politique de confidentialité).</p>
         <div id="form-ok" class="form-feedback ok">Merci&nbsp;! Votre message a bien été envoyé.</div>
         <div id="form-error" class="form-feedback err">Un problème est survenu. Réessayez ou appelez-nous directement.</div>
       </form>
@@ -735,12 +744,12 @@ footer{background:var(--bordeaux-dark);color:rgba(255,255,255,.7);padding:64px 0
           <li>13090 Aix-en-Provence</li>
           <li><a href="tel:+33616908853">06 16 90 88 53</a></li>
           <li><a href="https://www.facebook.com/people/La-Cave-Thrace/61573064325111/" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 La Cave Thrace. Tous droits réservés.</span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></span>
       <span>Vente de vin réservée aux personnes majeures.</span>
     </div>
     <p class="foot-warning">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
