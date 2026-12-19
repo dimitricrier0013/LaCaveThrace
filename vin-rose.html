@@ -570,12 +570,12 @@ footer{background:var(--bordeaux-dark);color:rgba(255,255,255,.7);padding:64px 0
           <li>13090 Aix-en-Provence</li>
           <li><a href="tel:+33616908853">06 16 90 88 53</a></li>
           <li><a href="https://www.facebook.com/people/La-Cave-Thrace/61573064325111/" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 La Cave Thrace. Tous droits réservés.</span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Politique de confidentialité</a></span>
       <span>Vente de vin réservée aux personnes majeures.</span>
     </div>
     <p class="foot-warning">L'abus d'alcool est dangereux pour la santé. À consommer avec modération.</p>
@@ -587,35 +587,6 @@ footer{background:var(--bordeaux-dark);color:rgba(255,255,255,.7);padding:64px 0
 <script>
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
 
-function sendContact(e){
-  e.preventDefault();
-  var form=document.getElementById('contact-form');
-  var btn=document.getElementById('submit-btn');
-  var okBox=document.getElementById('form-ok');
-  var errBox=document.getElementById('form-error');
-  okBox.classList.remove('show');
-  errBox.classList.remove('show');
-  btn.disabled=true;
-  btn.textContent='Envoi en cours...';
-  var formData=new FormData(form);
-  fetch('https://formsubmit.co/ajax/zlatkacrier@laposte.net',{
-    method:'POST',
-    headers:{'Accept':'application/json'},
-    body:formData
-  }).then(function(res){
-    if(!res.ok) throw new Error('bad status');
-    return res.json();
-  }).then(function(){
-    okBox.classList.add('show');
-    form.reset();
-  }).catch(function(){
-    errBox.classList.add('show');
-  }).finally(function(){
-    btn.disabled=false;
-    btn.textContent='Envoyer le message';
-  });
-  return false;
-}
 
 /* Scroll reveal */
 (function(){
